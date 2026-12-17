@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<opml version="2.0">
+<head>
+  <title>阅读中枢 · 小B 定制源</title>
+  <dateCreated>Thu, 17 Dec 2026 13:53:22 +0800</dateCreated>
+</head>
+<body>
+  <outline text="AI 资讯" title="AI 资讯">
+    <outline type="rss" text="AI 日报 · AIHOT（繁体）" title="AI 日报 · AIHOT（繁体）" xmlUrl="https://hush-word.github.io/reader-bridge/aihot.xml" htmlUrl="https://aihot.news/daily" />
+  </outline>
+  <outline text="深度媒体" title="深度媒体">
+    <outline type="rss" text="纽约时报中文网 · 热门（繁体）" title="纽约时报中文网 · 热门（繁体）" xmlUrl="https://hush-word.github.io/reader-bridge/nyt.xml" htmlUrl="https://cn.nytimes.com/" />
+  </outline>
+</body>
+</opml>

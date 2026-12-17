@@ -11,11 +11,12 @@
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="manifest" href="./manifest.json">
 <style>
-  :root{--bg:#111214;--surface:#1b1d21;--line:#2b2e34;--tx:#eef0f3;--sub:#9aa1ad;
-    --accent:#e8623c;--accent2:#f0a13c;--pt:env(safe-area-inset-top,0px);--pb:env(safe-area-inset-bottom,0px)}
+  :root{--bg:#0F1115;--surface:#1b1d21;--line:#2B3240;--tx:#F1F3F7;--sub:#949DAA;
+    --accent:#F59E56;--accent2:#F0A13C;--pt:env(safe-area-inset-top,0px);--pb:env(safe-area-inset-bottom,0px);
+    --nyt:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","STSong","Times New Roman",serif}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","PingFang HK","Helvetica Neue",sans-serif;
+    font-family:var(--nyt);
     -webkit-text-size-adjust:100%;overflow-x:hidden}
   #app{max-width:640px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:calc(62px + var(--pb))}
   .sticky{position:sticky;top:0;z-index:20;background:rgba(17,18,20,.96);backdrop-filter:blur(12px);
@@ -151,7 +152,37 @@
   .toast{position:fixed;bottom:100px;left:50%;transform:translateX(-50%);background:#2b2e34;color:#fff;
     padding:10px 18px;border-radius:20px;font-size:12.5px;z-index:50;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .toast.show{opacity:1}
-  @media(max-width:360px){.grid3{grid-template-columns:1fr 1fr}.art .body{font-size:14px}}
+  /* ==== 原版侧栏抽屉（源码 Sidebar 一比一） ==== */
+  .drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:80;opacity:0;pointer-events:none;transition:opacity .22s}
+  .drawer-mask.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;left:0;bottom:0;width:250px;max-width:82%;background:#15181E;border-right:1px solid #2B3240;
+    z-index:81;transform:translateX(-100%);transition:transform .25s ease;overflow-y:auto;padding-top:var(--pt)}
+  .drawer.on{transform:translateX(0)}
+  .dr-brand{display:flex;align-items:center;gap:9px;padding:18px 16px 16px;border-bottom:1px solid #2B3240}
+  .dr-brand .lg{width:22px;height:22px;border-radius:5px;background:var(--accent);color:#0F1115;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px}
+  .dr-brand b{font-size:18px;color:#F1F3F7;letter-spacing:.5px}
+  .dr-brand .x{margin-left:auto;color:#949DAA;font-size:20px;cursor:pointer;padding:0 4px}
+  .dr-g{font-size:11px;color:#5c6572;letter-spacing:1px;padding:16px 16px 6px}
+  .dr-i{display:flex;align-items:center;gap:11px;padding:10px 16px;color:#949DAA;font-size:14px;cursor:pointer;border-left:3px solid transparent}
+  .dr-i .ic{width:18px;text-align:center;font-size:15px}
+  .dr-i.on{background:#1C2028;color:var(--accent);border-left-color:var(--accent);font-weight:600}
+  .dr-i:active{background:#1C2028}
+  .dr-sub{font-size:11px;color:#5c6572;padding:9px 16px 0}
+  /* ==== 原版列表项（源码 StreamList 一比一） ==== */
+  .srow{padding:13px 15px;border-bottom:1px solid var(--line);cursor:pointer}
+  .srow:active{background:var(--surface)}
+  .srow .src{font-size:11px;color:var(--accent);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+  .srow .src.read{color:#5c6572}
+  .srow .src .rd{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .srow h4{font-size:15px;line-height:1.5;margin:0 0 5px;font-weight:600;color:#F1F3F7;overflow-wrap:anywhere;word-break:break-word}
+  .srow h4.read{color:#949DAA;font-weight:400}
+  .srow .zh{display:block;color:var(--accent2);font-size:13px;font-weight:400;margin-top:3px;line-height:1.45}
+  .srow p{font-size:12.5px;color:var(--sub);line-height:1.6;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+  .srow .dt{font-size:10.5px;color:#5c6572;margin-top:7px}
+  .hd .menu{font-size:23px;color:var(--tx);cursor:pointer;line-height:1;padding:0 2px}
+  /* 正文按桌面字号17px + 衬线 */
+  .art .body{font-size:17px;line-height:1.9}
+  @media(max-width:360px){.grid3{grid-template-columns:1fr 1fr}.art .body{font-size:16px}}
   .art .body img,.art .body video{max-width:100%!important;height:auto!important}
 </style>
 </head>
@@ -159,6 +190,7 @@
 <div id="app">
   <div id="view"><div class="empty"><div class="big">◌</div>正在载入 Chro…</div></div>
   <div id="tabbar"></div>
+  <div id="drawerHost"></div>
   <div class="toast" id="toast"></div>
 </div>
 <script src="./app.js"></script>

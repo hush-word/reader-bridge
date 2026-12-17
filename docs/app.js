@@ -7,7 +7,7 @@
   var VIEW = document.getElementById('view');
   var TABBAR = document.getElementById('tabbar');
   var TOAST = document.getElementById('toast');
-  var state = { homeTab:'今日', cat:'全部', search:'', readMode:'全文', tts:{play:false,rate:1} };
+  var state = { homeTab:'今日精选', cat:'全部', search:'', readMode:'全文', tts:{play:false,rate:1} };
 
   function esc(s){ return (s==null?'':String(s)).replace(/[&<>"']/g,function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -32,9 +32,42 @@
     });
   }
 
+  // ---------- 原版侧栏抽屉（源码 Sidebar 分组一比一） ----------
+  function drawer(){
+    var m=D.meta||{};
+    var nav=[
+      ['#home','◈','今日精选',1],['#explore','◇','探索发现',0],['#walk','➶','随机漫步',0],['#home','✧','为你推荐',0]
+    ];
+    var nav2=[
+      ['#shelf','▤','我的书架',0],['#shelf','★','收藏',0],['#notes','▧','知识本',0]
+    ];
+    var nav3=[
+      ['#discover','⊞','全部订阅',0],['#social','◍','全部动态',0],['#tts','▷','全部音视频',0]
+    ];
+    var nav4=[
+      ['#search','⌕','搜索',0],['#notes','✍','笔记 / 高亮',0],['#vocab','🔤','生词本',0],
+      ['#ai','✨','AI 助手',0],['#settings','⚙','设置',0]
+    ];
+    function grp(items,label){
+      return (label?'<div class="dr-g">'+label+'</div>':'')+items.map(function(x){
+        return '<div class="dr-i '+((location.hash.replace('#','')===x[0].replace('#',''))?'on':'')+'" onclick="APP.nav(\''+x[0]+'\')">'+
+          '<span class="ic">'+x[1]+'</span>'+x[2]+'</div>';
+      }).join('');
+    }
+    var body='<div class="dr-brand"><span class="lg">C</span><b>Chro</b><span class="x" onclick="APP.drawer(false)">×</span></div>'+
+      grp(nav,'')+grp(nav2,'书房')+grp(nav3,'订阅与动态')+grp(nav4,'工具')+
+      '<div class="dr-sub">全库 '+(m.articles||0)+' 篇 · '+(m.sources||0)+' 源 · 静态快照只读</div>';
+    var host=document.getElementById('drawerHost');
+    host.innerHTML='<div class="drawer-mask" onclick="APP.drawer(false)"></div><div class="drawer">'+body+'</div>';
+  }
+  function openDrawer(on){
+    var d=document.querySelector('.drawer'); var m=document.querySelector('.drawer-mask');
+    if(d) d.classList.toggle('on',on); if(m) m.classList.toggle('on',on);
+  }
+
   // ---------- 顶部栏 ----------
   function hdHome(){
-    return '<div class="sticky"><div class="hd"><div class="logo">C</div><h3>Chro</h3>'+
+    return '<div class="sticky"><div class="hd"><span class="menu" onclick="APP.drawer(true)">☰</span><div class="logo">C</div><h3>Chro</h3>'+
       '<div class="r"><span class="ico" onclick="APP.go(\'#search\')">⌕</span>'+
       '<span class="ico" onclick="APP.go(\'#settings\')">⚙</span></div></div></div>';
   }
@@ -63,30 +96,42 @@
   function cards(list){ return list.length? list.map(function(a){return card(a);}).join('')
     : '<div class="empty"><div class="big">◌</div>这里暂时没有内容</div>'; }
 
-  // ---------- 屏 1：首页 ----------
+  // ---------- 原版列表项（源码 StreamList 一比一） ----------
+  function srow(a){
+    var read=!!D.readIds[a.id];
+    var zh=(a.title_zh&&a.title_zh!==a.title)?('<span class="zh">'+esc(a.title_zh)+'</span>'):'';
+    var sm=a.summary?('<p>'+esc(strip(a.summary))+'</p>'):'';
+    return '<div class="srow" onclick="APP.go(\'#article/'+encodeURIComponent(a.id)+'\')">'+
+      '<div class="src '+(read?'read':'')+'">'+(read?'':'<span class="rd"></span>')+esc(a.source)+'</div>'+
+      '<h4 class="'+(read?'read':'')+'">'+esc(a.title)+zh+'</h4>'+sm+
+      '<div class="dt">'+esc(a.date||'')+'</div></div>';
+  }
+  function srows(list){ return list.length? list.map(srow).join('')
+    : '<div class="empty"><div class="big">◌</div>这里暂时没有内容</div>'; }
+
+  // ---------- 屏 1：今日精选（原版主界面 = StreamList） ----------
   function viewHome(){
     tabbar('#home');
-    var tabs=['今日','未读','已读'];
+    drawer();
+    var tabs=['今日精选','未读','已读'];
     var list=D.articles;
     if(state.homeTab==='未读') list=D.articles.filter(function(a){return !D.readIds[a.id];});
     if(state.homeTab==='已读') list=D.articles.filter(function(a){return D.readIds[a.id];});
-    var funcs=[['#search','⌕','搜索'],['#discover','🧭','分类'],['#shelf','⭐','书架'],['#notes','✍️','笔记'],
-      ['#vocab','🔤','生词'],['#tts','🔊','朗读'],['#ai','✨','AI'],['#social','🌐','社交']];
     var m=D.meta||{};
     VIEW.innerHTML=hdHome()+
-      '<div class="hero"><div class="k">你的 Chro · 完整内容池</div>'+
-      '<div class="v">'+(m.articles||0)+' 篇 · '+(m.sources||0)+' 个源</div>'+
-      '<div class="s">'+(m.articles_with_content||0)+' 篇全文 · '+(m.articles_with_title_zh||0)+' 篇中文标题 · 数据导出于 '+esc(m.exported_at||'')+'</div></div>'+
-      '<div class="sec-title">全部功能</div>'+
-      '<div class="grid2">'+funcs.map(function(f){
-        return '<div class="func" onclick="APP.go(\''+f[0]+'\')"><span class="ic">'+f[1]+'</span><span>'+f[2]+'</span></div>';
-      }).join('')+'</div>'+
-      '<div class="sec-title">内容流</div>'+
-      '<div class="tabs" style="padding-bottom:10px">'+tabs.map(function(t){
-        return '<button class="'+(state.homeTab===t?'on':'')+'" onclick="APP.setHomeTab(\''+t+'\')">'+t+'</button>';
+      '<div class="chan">'+tabs.map(function(t){
+        return '<span class="'+(state.homeTab===t?'on':'')+'" onclick="APP.setHomeTab(\''+t+'\')">'+t+'</span>';
       }).join('')+'</div>'+
       '<div class="meta"><span class="dot"></span>'+state.homeTab+' · '+list.length+' 篇（按时间倒序）</div>'+
-      '<div class="wrap">'+cards(list.slice(0,80))+'</div>';
+      '<div>'+srows(list.slice(0,80))+'</div>'+
+      '<div class="sec-title">全部功能入口</div>'+
+      '<div class="grid2">'+
+        [['#search','⌕','搜索'],['#discover','🧭','分类'],['#shelf','⭐','书架'],['#notes','✍️','笔记'],
+         ['#vocab','🔤','生词'],['#tts','🔊','朗读'],['#ai','✨','AI'],['#social','🌐','社交']].map(function(f){
+          return '<div class="func" onclick="APP.go(\''+f[0]+'\')"><span class="ic">'+f[1]+'</span><span>'+f[2]+'</span></div>';
+        }).join('')+
+      '</div>'+
+      '<div class="readonly">ℹ️ 原版三栏主线：☰ 侧栏导航 → 今日精选列表 → 点开全文阅读。全库 '+(m.articles||0)+' 篇 · '+(m.sources||0)+' 源。</div>';
   }
 
   // ---------- 屏 2：发现 / 200 源分类 ----------
@@ -355,6 +400,10 @@
   // ---------- 交互 API ----------
   var APP={
     go:go,
+    drawer:openDrawer,
+    nav:function(h){ openDrawer(false); if(h==='#explore'){go('#discover');}
+      else if(h==='#walk'){go('#home'); setTimeout(function(){toast('随机漫步需桌面端生成，列表按时间呈现');},120);}
+      else go(h); },
     setHomeTab:function(t){ state.homeTab=t; viewHome(); },
     setCat:function(c){ state.cat=c; viewDiscover(); },
     setSearch:function(q){ state.search=q; viewSearch(); },

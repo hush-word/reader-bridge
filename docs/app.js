@@ -54,7 +54,7 @@
           '<span class="ic">'+x[1]+'</span>'+x[2]+'</div>';
       }).join('');
     }
-    var body='<div class="dr-brand"><span class="lg">C</span><b>Chro</b><span class="x" onclick="APP.drawer(false)">×</span></div>'+
+    var body='<div class="dr-brand"><span class="lg"><img class="lg-img" src="./apple-touch-icon.png" alt="Chro"></span><b>Chro</b><span class="x" onclick="APP.drawer(false)">×</span></div>'+
       grp(nav,'')+grp(nav2,'书房')+grp(nav3,'订阅与动态')+grp(nav4,'工具')+
       '<div class="dr-sub">全库 '+(m.articles||0)+' 篇 · '+(m.sources||0)+' 源 · 静态快照只读</div>';
     var host=document.getElementById('drawerHost');
@@ -67,7 +67,7 @@
 
   // ---------- 顶部栏 ----------
   function hdHome(){
-    return '<div class="sticky"><div class="hd"><span class="menu" onclick="APP.drawer(true)">☰</span><div class="logo">C</div><h3>Chro</h3>'+
+    return '<div class="sticky"><div class="hd"><span class="menu" onclick="APP.drawer(true)">☰</span><div class="logo"><img class="lg-img" src="./apple-touch-icon.png" alt="Chro"></div><h3>Chro</h3>'+
       '<div class="r"><span class="ico" onclick="APP.go(\'#search\')">⌕</span>'+
       '<span class="ico" onclick="APP.go(\'#settings\')">⚙</span></div></div></div>';
   }
@@ -307,9 +307,9 @@
     noTabbar();
     VIEW.innerHTML=hdBack('AI 助手')+
       '<div class="readonly">ℹ️ AI 计算走桌面进程，手机上保留完整界面但不可发起新对话（避免额外费用）。下方为界面预览。</div>'+
-      '<div class="msg bot"><div class="av">C</div><div class="bub">你好，我是 Chro AI。Reading 你收藏的文章，需要我总结、翻译还是深度解读？</div></div>'+
+      '<div class="msg bot"><div class="av"><img class="lg-img" src="./apple-touch-icon.png" alt="Chro"></div><div class="bub">你好，我是 Chro AI。Reading 你收藏的文章，需要我总结、翻译还是深度解读？</div></div>'+
       '<div class="msg me"><div class="av">我</div><div class="bub">帮我总结今天读的重点</div></div>'+
-      '<div class="msg bot"><div class="av">C</div><div class="bub">你已读 '+D.read_state.length+' 篇。重点：Gemini Live 1 全双工语音、AI 监管趋严、GPU for Biology。完整总结需在桌面端进行。</div></div>'+
+      '<div class="msg bot"><div class="av"><img class="lg-img" src="./apple-touch-icon.png" alt="Chro"></div><div class="bub">你已读 '+D.read_state.length+' 篇。重点：Gemini Live 1 全双工语音、AI 监管趋严、GPU for Biology。完整总结需在桌面端进行。</div></div>'+
       '<div class="ai-quick"><div class="row">'+
       ['总结','翻译','改写','深度解读','生图'].map(function(x){
         return '<span onclick="APP.ro(\''+x+'：需桌面 AI 进程，手机上只读\')">'+x+'</span>';}).join('')+

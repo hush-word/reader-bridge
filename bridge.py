@@ -11,6 +11,7 @@
   python3 bridge.py once      # build + 生成 OPML
 """
 import os, re, sys, html, time, gzip, urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from concurrent.futures import ThreadPoolExecutor
 from email.utils import format_datetime
@@ -57,16 +58,18 @@ def rss_date(dt=None):
     return format_datetime(dt or datetime.now(TZ))
 
 
-def build_rss(channel_title, channel_link, channel_desc, items):
-    """items: list of dict(title, link, desc, guid, pubdate)"""
+def build_rss(channel_title, channel_link, channel_desc, items, tw=True):
+    """items: list of dict(title, link, desc, guid, pubdate)
+    tw=False 时保留原文（阮一峰源桌面端订的就是原始简体 atom，不转繁体）"""
     now = rss_date()
+    conv = to_tw if tw else (lambda s: (s or "").strip())
     parts = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
         "<channel>",
-        f"<title>{esc(to_tw(channel_title))}</title>",
+        f"<title>{esc(conv(channel_title))}</title>",
         f"<link>{esc(channel_link)}</link>",
-        f"<description>{esc(to_tw(channel_desc))}</description>",
+        f"<description>{esc(conv(channel_desc))}</description>",
         "<language>zh-TW</language>",
         f"<lastBuildDate>{now}</lastBuildDate>",
         f"<atom:link href=\"{esc(channel_link)}\" rel=\"self\" type=\"application/rss+xml\" />",
@@ -128,6 +131,53 @@ def build_aihot():
     return out
 
 
+# ---------------- 阮一峰的网络日志（原生 Atom，保留原文简体） ----------------
+ATOM_NS = "{http://www.w3.org/2005/Atom}"
+
+
+def _entry_text(entry, tag):
+    el = entry.find(ATOM_NS + tag)
+    return (el.text or "").strip() if el is not None else ""
+
+
+def build_ruanyifeng(limit=20):
+    """阮一峰 atom.xml -> RSS items。桌面 Chro 订的就是原始简体 atom，
+    这里保留原文（不转繁体），时间用文章原始 published。"""
+    xml = fetch("https://www.ruanyifeng.com/blog/atom.xml")
+    root = ET.fromstring(xml)
+    items = []
+    for entry in root.findall(ATOM_NS + "entry"):
+        link = ""
+        for le in entry.findall(ATOM_NS + "link"):
+            if le.get("rel") == "alternate" and le.get("href"):
+                link = le.get("href")
+                break
+        if not link:
+            link = _entry_text(entry, "id")
+        # 原文是 http，升级为 https（已验证 200）
+        link = link.replace("http://www.ruanyifeng.com", "https://www.ruanyifeng.com")
+        title = _entry_text(entry, "title")
+        summary = _entry_text(entry, "summary")
+        ident = _entry_text(entry, "id") or link
+        pub = _entry_text(entry, "published") or _entry_text(entry, "updated")
+        # ISO8601 -> RFC822，保证浏览器 Date 解析一致
+        try:
+            dt = datetime.fromisoformat(pub.replace("Z", "+00:00"))
+            pubdate = rss_date(dt)
+        except Exception:
+            pubdate = pub or rss_date()
+        items.append({
+            "title": title,
+            "link": link,
+            "guid": "ryf-" + re.sub(r"\W", "", ident)[-32:],
+            "desc": summary,
+            "pubdate": pubdate,
+        })
+        if len(items) >= limit:
+            break
+    return items
+
+
 # ---------------- 纽约时报中文 ----------------
 def nyt_desc(url):
     try:
@@ -166,8 +216,8 @@ def build_nyt(limit=15, with_desc=True):
     return items
 
 
-def write_feed(name, title, link, desc, items):
-    xml = build_rss(title, link, desc, items)
+def write_feed(name, title, link, desc, items, tw=True):
+    xml = build_rss(title, link, desc, items, tw=tw)
     path = os.path.join(FEEDS, name)
     with open(path, "w", encoding="utf-8") as f:
         f.write(xml)
@@ -189,6 +239,16 @@ def build_all():
                    "每日 AI 要闻，自动转繁体", aihot)
     except Exception as e:
         print(f"  aihot 抓取失败: {e}（保留上一版）", flush=True)
+    try:
+        print("  fetching 阮一峰的网络日志 ...")
+        ryf = build_ruanyifeng()
+        write_feed("ruanyifeng.xml", "阮一峰的网络日志", "https://www.ruanyifeng.com/blog/",
+                   "阮一峰的网络日志，原文简体", ryf, tw=False)
+    except Exception as e:
+        print(f"  阮一峰抓取失败: {e}（保留上一版）", flush=True)
+        if not feed_exists("ruanyifeng.xml"):
+            write_feed("ruanyifeng.xml", "阮一峰的网络日志", "https://www.ruanyifeng.com/blog/",
+                       "服务器暂无法访问阮一峰，待网络恢复后自动更新", [], tw=False)
     try:
         print("  fetching 纽约时报中文 ...")
         nyt = build_nyt()
@@ -212,6 +272,7 @@ OPML = """<?xml version="1.0" encoding="UTF-8"?>
     <outline type="rss" text="AI 日报 · AIHOT（繁体）" title="AI 日报 · AIHOT（繁体）" xmlUrl="{base}/aihot.xml" htmlUrl="https://aihot.news/daily" />
   </outline>
   <outline text="深度媒体" title="深度媒体">
+    <outline type="rss" text="阮一峰的网络日志" title="阮一峰的网络日志" xmlUrl="{base}/ruanyifeng.xml" htmlUrl="https://www.ruanyifeng.com/blog/" />
     <outline type="rss" text="纽约时报中文网 · 热门（繁体）" title="纽约时报中文网 · 热门（繁体）" xmlUrl="{base}/nyt.xml" htmlUrl="https://cn.nytimes.com/" />
   </outline>
 </body>
@@ -246,6 +307,7 @@ def serve():
             pass
     srv = ThreadingHTTPServer((BIND_HOST, 8899), H)
     print(f"RSS 服务已启动: {BASE_URL}/aihot.xml", flush=True)
+    print(f"              {BASE_URL}/ruanyifeng.xml", flush=True)
     print(f"              {BASE_URL}/nyt.xml", flush=True)
     print(f"每 {REFRESH_SEC // 60} 分钟自动刷新", flush=True)
     try:

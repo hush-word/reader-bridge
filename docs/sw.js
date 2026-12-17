@@ -1,5 +1,5 @@
-var CACHE = 'chro-v1';
-var CORE = ['./','./index.html','./manifest.json','./apple-touch-icon.png','./icon-192.png','./aihot.xml','./nyt.xml'];
+var CACHE = 'chro-v2';
+var CORE = ['./','./index.html','./manifest.json','./apple-touch-icon.png','./icon-192.png','./aihot.xml','./ruanyifeng.xml','./nyt.xml'];
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE).catch(function(){});}));

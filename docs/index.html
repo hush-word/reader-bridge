@@ -181,10 +181,24 @@
   .hd .menu{font-size:23px;color:var(--tx);cursor:pointer;line-height:1;padding:0 2px}
   /* 全文页：同版心，正文17px硬约束 */
   .art{padding:18px calc(20px + env(safe-area-inset-right,0px)) 34px calc(20px + env(safe-area-inset-left,0px))}
-  .art h1{font-size:20px;font-weight:400;line-height:1.5;letter-spacing:.01em;color:#F1F3F7;overflow-wrap:break-word;word-break:normal;line-break:strict;text-wrap:pretty}
-  .art .body{font-size:17px;font-weight:400;line-height:1.9;letter-spacing:.01em;color:#dfe3e9;overflow-wrap:break-word;word-break:normal;line-break:strict}
+  .art h1{font-size:20px;font-weight:400;line-height:1.5;letter-spacing:.01em;color:#F1F3F7;overflow-wrap:anywhere;word-break:break-word;line-break:strict;text-wrap:pretty}
+  /* 正文：长英文/URL/无空格串强制换行，任何情况下不得撑破版心 */
+  .art .body{font-size:17px;font-weight:400;line-height:1.9;letter-spacing:.01em;color:#dfe3e9;
+    overflow-wrap:anywhere;word-break:break-word;line-break:strict;max-width:100%}
+  .art .body p,.art .body div,.art .body li,.art .body span,.art .body blockquote{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
+  .art .body a{color:var(--accent);overflow-wrap:anywhere;word-break:break-all}
+  /* 代码块：不裁切，改为版心内可横向滑动阅读（保留原格式） */
+  .art .body pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;
+    background:#17191d;border:1px solid var(--line);border-radius:8px;padding:12px;margin:0 0 14px;
+    font-size:13px;line-height:1.6;white-space:pre;word-break:normal}
+  .art .body pre code{white-space:pre;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  .art .body :not(pre)>code{overflow-wrap:anywhere;word-break:break-all;
+    background:#17191d;padding:1px 4px;border-radius:4px;font-size:.9em}
+  .art .body table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
   @media(max-width:360px){.grid3{grid-template-columns:1fr 1fr}}
-  .art .body img,.art .body video{max-width:100%!important;height:auto!important}
+  .art .body img,.art .body video{max-width:100%!important;height:auto!important;display:block;margin:0 auto}
+  /* 保险丝：正文任何元素都不许突破版心（技能原则：不靠 overflow:hidden 掩盖内容，而是让内容可见/可滚） */
+  .art .body>*{max-width:100%}
 </style>
 </head>
 <body>

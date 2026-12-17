@@ -1,4 +1,4 @@
-var CACHE = 'chro-v4';
+var CACHE = 'chro-v5';
 var CORE = ['./','./index.html','./app.js','./manifest.json','./apple-touch-icon.png','./icon-192.png','./aihot.xml','./ruanyifeng.xml','./nyt.xml'];
 var DATA = ['meta','articles','sources','feeds','read_state','behavior','study','hn','social','settings','empty_tables'].map(function(f){return './data/'+f+'.json';});
 CORE = CORE.concat(DATA);

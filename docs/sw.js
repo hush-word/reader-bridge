@@ -1,5 +1,7 @@
-var CACHE = 'chro-v2';
-var CORE = ['./','./index.html','./manifest.json','./apple-touch-icon.png','./icon-192.png','./aihot.xml','./ruanyifeng.xml','./nyt.xml'];
+var CACHE = 'chro-v3';
+var CORE = ['./','./index.html','./app.js','./manifest.json','./apple-touch-icon.png','./icon-192.png','./aihot.xml','./ruanyifeng.xml','./nyt.xml'];
+var DATA = ['meta','articles','sources','feeds','read_state','behavior','study','hn','social','settings','empty_tables'].map(function(f){return './data/'+f+'.json';});
+CORE = CORE.concat(DATA);
 self.addEventListener('install',function(e){
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(CORE).catch(function(){});}));

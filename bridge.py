@@ -17,11 +17,10 @@ from email.utils import format_datetime
 import opencc
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-# 输出目录可用环境变量覆盖：GitHub Actions 里设为 docs/（Pages 发布目录）
-FEEDS = os.environ.get("BRIDGE_FEEDS_DIR") or os.path.join(BASE, "feeds")
+FEEDS = os.path.join(BASE, "feeds")
 os.makedirs(FEEDS, exist_ok=True)
 
-# 本地默认只绑回环；部署到服务器/Pages 时用环境变量改为公网地址
+# 本地默认只绑回环；部署到服务器时用环境变量改为 0.0.0.0 和公网地址
 BIND_HOST = os.environ.get("BRIDGE_HOST", "127.0.0.1")
 BASE_URL = os.environ.get("BRIDGE_BASE_URL", "http://127.0.0.1:8899")
 

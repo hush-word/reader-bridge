@@ -5,90 +5,90 @@
 <link>https://aihot.news/daily</link>
 <description>每日 AI 要聞，自動轉繁體</description>
 <language>zh-TW</language>
-<lastBuildDate>Sat, 19 Dec 2026 23:30:10 +0800</lastBuildDate>
+<lastBuildDate>Sun, 20 Dec 2026 00:00:11 +0800</lastBuildDate>
 <atom:link href="https://aihot.news/daily" rel="self" type="application/rss+xml" />
 <item>
 <title>Google 釋出 Gemini Helium，主打高併發工作流的低延遲低成本</title>
 <link>https://aihot.news/items/abk23wtff8x00mztbp95ucjyr</link>
 <guid isPermaLink="false">aihot-abk23wtff8x00mztbp95ucjyr</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Google Blog：AI · 另外 14 家也報道了</description>
 </item>
 <item>
 <title>OpenAI 釋出 GPT-Live-1.2，語音模型原生支援全雙工影片</title>
 <link>https://aihot.news/items/jhlk8z7oqi6pyf1e8mwhn54sy</link>
 <guid isPermaLink="false">aihot-jhlk8z7oqi6pyf1e8mwhn54sy</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>OpenAI 官網動態 · 另外 6 家也報道了</description>
 </item>
 <item>
 <title>Meta 釋出 30B 開源多模態模型 Muse Glimmer 1.5，單張消費級 GPU 可本地執行</title>
 <link>https://aihot.news/items/yl0qhg7xs4nbcewrrdxk5wb7r</link>
 <guid isPermaLink="false">aihot-yl0qhg7xs4nbcewrrdxk5wb7r</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Meta AI：Research Blog · 另外 1 家也報道了</description>
 </item>
 <item>
 <title>Gemini Helium 全球推送，覆蓋 Gemini App、搜尋 AI Mode、Workspace 和開發者 API</title>
 <link>https://aihot.news/items/mutz8svy1aatkx4m846dn4v9w</link>
 <guid isPermaLink="false">aihot-mutz8svy1aatkx4m846dn4v9w</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Google AI · 另外 2 家也報道了</description>
 </item>
 <item>
 <title>Google DeepMind 推出 Gemini 新模型，成為 Gemini agent 預設模型</title>
 <link>https://aihot.news/items/svdwllxqwquedaimrfkuc8mzp</link>
 <guid isPermaLink="false">aihot-svdwllxqwquedaimrfkuc8mzp</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Google DeepMind · 另外 2 家也報道了</description>
 </item>
 <item>
 <title>OpenAI 介紹 ChatGPT iOS 和 Android 實時影片對話的使用方法</title>
 <link>https://aihot.news/items/ncud8tr81k9bv8lvmorwv0npz</link>
 <guid isPermaLink="false">aihot-ncud8tr81k9bv8lvmorwv0npz</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>OpenAI</description>
 </item>
 <item>
 <title>Google 用 Gemini 驅動的 Cogentic 系統在數論、博弈論等領域取得多項數學證明突破</title>
 <link>https://aihot.news/items/w2tm1yd5j8y17f085qas7n8aq</link>
 <guid isPermaLink="false">aihot-w2tm1yd5j8y17f085qas7n8aq</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Google Research：Blog</description>
 </item>
 <item>
 <title>Google DeepMind 用 AlphaProof Code 對 Signal 加密程式碼完成機器碼級形式化驗證</title>
 <link>https://aihot.news/items/yk9ob5p720fc50xh3rk4yl4sp</link>
 <guid isPermaLink="false">aihot-yk9ob5p720fc50xh3rk4yl4sp</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Rohan Paul</description>
 </item>
 <item>
 <title>Google 論文指出歐盟 DMA 搜尋資料共享的匿名化措施無法保護使用者隱私</title>
 <link>https://aihot.news/items/e2ftdpvgpfmdh5cdxotbyqdfg</link>
 <guid isPermaLink="false">aihot-e2ftdpvgpfmdh5cdxotbyqdfg</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Google Research：Blog</description>
 </item>
 <item>
 <title>卡茲克分享用 GPT-6.3 Astra 配合 Blender 復原圓明園的完整工作流</title>
 <link>https://aihot.news/items/bn3fzoj4n12voxwsfkzn5mdjg</link>
 <guid isPermaLink="false">aihot-bn3fzoj4n12voxwsfkzn5mdjg</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>公眾號：數字生命卡茲克 · 另外 1 家也報道了</description>
 </item>
 <item>
 <title>OpenAI 解析 ChatGPT Intelligent UI 的構建過程</title>
 <link>https://aihot.news/items/qevzbvp3o1jsc3ov820uxlxt0</link>
 <guid isPermaLink="false">aihot-qevzbvp3o1jsc3ov820uxlxt0</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>OpenAI 官網動態 · 另外 1 家也報道了</description>
 </item>
 <item>
 <title>Jan Leike 轉發 Neel Nanda 從 Google 辭職：AI 發展過快，需放緩開發、加快安全</title>
 <link>https://aihot.news/items/z3ii94hqkgmqb189a044npmpf</link>
 <guid isPermaLink="false">aihot-z3ii94hqkgmqb189a044npmpf</guid>
-<pubDate>Sat, 19 Dec 2026 23:30:10 +0800</pubDate>
+<pubDate>Sun, 20 Dec 2026 00:00:11 +0800</pubDate>
 <description>Jan Leike</description>
 </item>
 </channel>

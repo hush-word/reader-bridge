@@ -5,55 +5,55 @@
 <link>https://aihot.news/daily</link>
 <description>每日 AI 要聞，自動轉繁體</description>
 <language>zh-TW</language>
-<lastBuildDate>Fri, 25 Dec 2026 23:36:18 +0800</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 00:06:49 +0800</lastBuildDate>
 <atom:link href="https://aihot.news/daily" rel="self" type="application/rss+xml" />
 <item>
 <title>騰訊混元釋出開源模型 Hy4.1 flash，220B 總引數 12B 啟用，支援 1M 上下文</title>
 <link>https://aihot.news/items/wzusuwd43ezotysz17kgi1trm</link>
 <guid isPermaLink="false">aihot-wzusuwd43ezotysz17kgi1trm</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>騰訊混元 GitHub · 另外 4 家也報道了</description>
 </item>
 <item>
 <title>可靈 Kling 4.5 Preview 登頂文生影片與圖生影片雙榜單</title>
 <link>https://aihot.news/items/jb7upjaj134y0l17gewh0pdm0</link>
 <guid isPermaLink="false">aihot-jb7upjaj134y0l17gewh0pdm0</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>可靈 Kling AI · 另外 1 家也報道了</description>
 </item>
 <item>
 <title>OpenAI 改進 ChatGPT 和 Codex 的聲音生成能力</title>
 <link>https://aihot.news/items/lqfl06ja8j1nna6e8q788ivg4</link>
 <guid isPermaLink="false">aihot-lqfl06ja8j1nna6e8q788ivg4</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>OpenAI Developers · 另外 3 家也報道了</description>
 </item>
 <item>
 <title>螞蟻 inclusionAI 開源終端編碼 Agent Ling-Harness</title>
 <link>https://aihot.news/items/ns1p8pxhj6f3460xpynl27285</link>
 <guid isPermaLink="false">aihot-ns1p8pxhj6f3460xpynl27285</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>螞蟻 inclusionAI：GitHub 新倉庫</description>
 </item>
 <item>
 <title>Claude Code 演示 /batch 命令並行處理大型程式碼任務</title>
 <link>https://aihot.news/items/uvcey9dqk2c1m2hjzgsb5t1w2</link>
 <guid isPermaLink="false">aihot-uvcey9dqk2c1m2hjzgsb5t1w2</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>Ado Kukic</description>
 </item>
 <item>
 <title>JFrog 披露 Hugging Face 假冒 Qwen4 模型投毒事件，聊天模板提示詞誘導智慧體執行惡意軟體</title>
 <link>https://aihot.news/items/q1w8ecepaynjyod9t61ke40ok</link>
 <guid isPermaLink="false">aihot-q1w8ecepaynjyod9t61ke40ok</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>IT之家·人工智慧</description>
 </item>
 <item>
 <title>Pydantic AI 教程：在 CI 中設定質量門禁，讓 eval 失敗時阻止 AI 智慧體釋出</title>
 <link>https://aihot.news/items/akjungtn94pzj8ltgnab0aroe</link>
 <guid isPermaLink="false">aihot-akjungtn94pzj8ltgnab0aroe</guid>
-<pubDate>Fri, 25 Dec 2026 23:36:18 +0800</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:06:49 +0800</pubDate>
 <description>Pydantic AI 官方文章</description>
 </item>
 </channel>
